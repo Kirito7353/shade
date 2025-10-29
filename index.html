@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Shades - Fashion Portfolio</title>
+
+  <style>
+    /* ====== GENERAL STYLES ====== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #f8f8f8;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      color: #d63384;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d63384;
+    }
+
+    /* ====== HERO SECTION ====== */
+    .hero {
+      background: url('https://source.unsplash.com/1600x800/?fashion,runway') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      background: rgba(0,0,0,0.4);
+      padding: 40px;
+      border-radius: 10px;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero-text h2 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #d63384;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #a61e63;
+      transform: scale(1.05);
+    }
+
+    /* ====== ABOUT SECTION ====== */
+    .about {
+      padding: 80px 10%;
+      text-align: center;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .about h2 {
+      color: #d63384;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.7;
+      font-size: 1.1em;
+    }
+
+    /* ====== GALLERY SECTION ====== */
+    .gallery {
+      padding: 80px 10%;
+      text-align: center;
+      background-color: #fafafa;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .gallery h2 {
+      color: #d63384;
+      font-size: 2em;
+      margin-bottom: 40px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      transition: 0.4s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background-color: #f8f8f8;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    /* ====== ANIMATIONS ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+      }
+
+      .hero-text h2 {
+        font-size: 1.8em;
+      }
+
+      .about, .gallery {
+        padding: 50px 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <h1>Style Shades</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+  </header>
+
+  <!-- ====== HERO SECTION ====== -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h2>Discover Your Fashion Essence</h2>
+      <p>Where elegance meets individuality.</p>
+      <button id="explore-btn">Explore Styles</button>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT SECTION ====== -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>Style Shades celebrates the art of fashion through modern design, color harmony, and unique individuality. 
+       We blend creativity with comfort, empowering confidence in every outfit. 
+       Every style tells a story — let yours shine with elegance and grace.</p>
+  </section>
+
+  <!-- ====== GALLERY SECTION ====== -->
+  <section class="gallery" id="gallery">
+    <h2>Fashion Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://source.unsplash.com/400x500/?fashion,model" alt="Style 1">
+      <img src="https://source.unsplash.com/400x500/?clothes,style" alt="Style 2">
+      <img src="https://source.unsplash.com/400x500/?fashion,beauty" alt="Style 3">
+      <img src="https://source.unsplash.com/400x500/?outfit,trendy" alt="Style 4">
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <p>© 2025 Style Shades | Designed with ❤️</p>
+  </footer>
+
+  <!-- ====== SCRIPT ====== -->
+  <script>
+    document.getElementById("explore-btn").addEventListener("click", () => {
+      document.querySelector("#gallery").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+
+</body>
+</html>
